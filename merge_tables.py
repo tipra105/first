@@ -1,5 +1,10 @@
 import pandas as pd
 
+
+def sort_nodupkey(df_a, by):
+    """Equivalent to: proc sort data=a nodupkey out=b; by c; run;"""
+    return df_a.sort_values(by=by).drop_duplicates(subset=by, keep="first")
+
 def merge_tables(table_a_path, table_b_path, key, how="left", output_path=None):
     df_a = pd.read_csv(table_a_path)
     df_b = pd.read_csv(table_b_path)
